@@ -74,11 +74,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Handle File Selection
-    function handleFile(file) {
+    async function handleFile(file) {
         if (!file) return;
         
+        // Convert HEIC/HEIF to JPEG first
+        if (file.name.toLowerCase().endsWith('.heic') || file.type.match(/image\/(heic|heif)/i)) {
+            switchState(loadingState);
+            try {
+                const convertedBlob = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.9 });
+                const finalBlob = Array.isArray(convertedBlob) ? convertedBlob[0] : convertedBlob;
+                const convertedFile = new File([finalBlob], file.name.replace(/\.heic$/i, '.jpg'), { type: 'image/jpeg' });
+                return handleFile(convertedFile); // recursive call with the new jpeg
+            } catch (error) {
+                console.error("HEIC conversion error:", error);
+                alert("Could not process HEIC/Live Photo. Try a different image.");
+                switchState(uploadState);
+                return;
+            }
+        }
+
         if (!file.type.match(/image\/(jpeg|png|webp)/i)) {
-            alert('Please upload a valid image file (JPEG, PNG, WebP).');
+            alert('Please upload a valid image file (JPEG, PNG, WebP, HEIC).');
             return;
         }
 
