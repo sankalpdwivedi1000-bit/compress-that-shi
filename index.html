@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compress That Sh*t</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="theme.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Compress That Sh*t</a>
+        <div class="nav-links">
+            <a href="how-it-works.html">How it works</a>
+            <a href="about.html">About</a>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="headline">Big file? Not anymore.</h1>
+            <p class="subtext">Upload any image, tell us the size you need, get it back instantly.</p>
+            <a href="#tool-section" class="btn pill-btn primary-btn">Compress Now</a>
+        </div>
+    </header>
+
+    <main id="tool-section" class="tool-section">
+        <div class="card">
+            <!-- Upload State -->
+            <div id="upload-state" class="state-view active">
+                <div class="drop-zone" id="drop-zone">
+                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <p class="drop-text">Drag & drop your image here</p>
+                    <p class="drop-subtext">or click to browse • supports paste</p>
+                    <input type="file" id="file-input" accept="image/jpeg, image/png, image/webp" hidden>
+                </div>
+            </div>
+
+            <!-- Configuration State -->
+            <div id="config-state" class="state-view hidden">
+                <h2 class="section-title">Configure Compression</h2>
+                <div class="file-info-header">
+                    <span id="original-filename">image.jpg</span>
+                    <span class="badge" id="original-size-badge">2.5 MB</span>
+                </div>
+                
+                <div class="input-group">
+                    <label for="target-size">Target Size</label>
+                    <div class="size-input-wrapper">
+                        <input type="number" id="target-size" min="1" step="0.1" placeholder="e.g. 500">
+                        <select id="size-unit">
+                            <option value="KB">KB</option>
+                            <option value="MB">MB</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="btn pill-btn secondary-btn" id="btn-cancel">Cancel</button>
+                    <button class="btn pill-btn primary-btn" id="btn-compress">Compress That Sh*t</button>
+                </div>
+            </div>
+
+            <!-- Presets State -->
+            <div id="presets-state" class="state-view hidden">
+                <h2 class="section-title">Other Options</h2>
+                <p class="subtext" style="text-align:center; margin-top:-1rem; margin-bottom:2rem; font-size:1rem;">Pick a balanced compression level instead:</p>
+                <div class="presets-grid">
+                    <button class="preset-card" id="preset-high">
+                        <div class="preset-title">High Compression</div>
+                        <div class="preset-desc">Smallest file, lower quality</div>
+                        <div class="preset-size" id="preset-high-size">--</div>
+                    </button>
+                    <button class="preset-card" id="preset-medium">
+                        <div class="preset-title">Medium Compression</div>
+                        <div class="preset-desc">Balanced file size and quality</div>
+                        <div class="preset-size" id="preset-medium-size">--</div>
+                    </button>
+                    <button class="preset-card" id="preset-low">
+                        <div class="preset-title">Low Compression</div>
+                        <div class="preset-desc">Best quality, larger file</div>
+                        <div class="preset-size" id="preset-low-size">--</div>
+                    </button>
+                </div>
+                <div class="actions" style="margin-top:2rem;">
+                    <button class="btn pill-btn secondary-btn" id="btn-cancel-presets">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="state-view hidden">
+                <div class="spinner"></div>
+                <p class="loading-text">Compressing...</p>
+                <p class="loading-subtext">Finding the perfect balance</p>
+            </div>
+
+            <!-- Result State -->
+            <div id="result-state" class="state-view hidden">
+                <h2 class="section-title">Here's your compressed image.</h2>
+                <div class="comparison-grid">
+                    <div class="comparison-panel">
+                        <div class="panel-header">Original</div>
+                        <img id="preview-original" src="" alt="Original Image" class="preview-img">
+                        <div class="panel-footer" id="size-original">2.5 MB</div>
+                    </div>
+                    <div class="comparison-panel">
+                        <div class="panel-header">Compressed</div>
+                        <img id="preview-compressed" src="" alt="Compressed Image" class="preview-img">
+                        <div class="panel-footer" id="size-compressed">450 KB</div>
+                    </div>
+                </div>
+                
+                <div class="alert hidden" id="warning-alert"></div>
+
+                <div class="actions result-actions">
+                    <button class="btn pill-btn secondary-btn" id="btn-start-over">Start Over</button>
+                    <a id="btn-download" class="btn pill-btn primary-btn" download="compressed.jpg">Download</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="quality-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 class="modal-title">Quality Warning</h3>
+            <p class="modal-body">Going this small will noticeably reduce image quality. Still want to continue?</p>
+            <div class="modal-actions">
+                <button class="btn pill-btn secondary-btn" id="btn-modal-no">No, show other options</button>
+                <button class="btn pill-btn primary-btn" id="btn-modal-yes">Yes, compress anyway</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
