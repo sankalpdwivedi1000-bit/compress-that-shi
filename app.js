@@ -262,11 +262,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             let compressedFile = await imageCompression(currentFile, options);
             
-            // Extreme fallback if user wants exact size and we didn't hit it
-            if (!keepResolution && compressedFile.size > targetSizeBytes * 1.05) {
+            // Extreme fallback if we didn't hit the target size
+            if (compressedFile.size > targetSizeBytes * 1.05) {
                 let currentBlob = compressedFile;
                 let scale = 0.9;
-                let quality = 0.5;
+                let quality = 0.8;
                 
                 while (currentBlob.size > targetSizeBytes * 1.05 && scale > 0.05) {
                     const img = await createImageBitmap(currentBlob);
@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     currentBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
                     
                     if (currentBlob.size > targetSizeBytes * 1.05) {
-                        scale -= 0.15;
+                        scale -= 0.1;
                         quality = Math.max(0.1, quality - 0.1);
                     }
                 }
