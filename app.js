@@ -93,8 +93,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        if (!file.type.match(/image\/(jpeg|png|webp)/i)) {
-            alert('Please upload a valid image file (JPEG, PNG, WebP, HEIC).');
+        if (file.name.toLowerCase().match(/\.(pdf|ppt|pptx|doc|docx)$/i) || file.type.match(/(pdf|presentation|document)/i)) {
+            alert('This tool is an image compressor. PDFs, PPTs, and other documents are built differently and cannot be compressed here. Please upload an image file instead!');
+            return;
+        }
+
+        if (!file.type.match(/image\//i)) {
+            alert('Please upload a valid image file. We accept almost all image types, including Live Photos (HEIC).');
             return;
         }
 
